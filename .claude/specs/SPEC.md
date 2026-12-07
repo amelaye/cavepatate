@@ -3,7 +3,7 @@
 ## Vision
 
 De rares et **immenses caves** souterraines envahies par la pomme de terre, générées dans le monde normal entre **Y −5000 et −3000**. On y trouve de la roche-tubercule, des collines de chair de patate, des patates géantes, des arbres-tubercules, une flétrissure verdâtre et des ruines. L'esprit s'inspire de la *Poisonous Potato Update* de Minecraft, mais tout le contenu est original.
-**Hors périmètre** : dimension, portail, mobs, contenu non-patate.
+**Hors périmètre** : dimension, portail, créatures hostiles, contenu non-patate. Seule créature : la Fun frite, inoffensive (v3).
 L'architecture de génération est calquée sur celle du mod Friandises du même auteur (`~/Documents/Friandises`).
 
 ## Génération (src/cave.lua, src/mapgen.lua)
@@ -179,6 +179,42 @@ Décisions de l'utilisateur : des hameaux (pas de grand village), des églises, 
 - Seau d'huile de friture (`cavepatate:bucket_frying_oil`) si le mod `bucket` est là (dépendance optionnelle ajoutée).
 - Tout ce qui était de l'eau dans les caves devient de l'huile : les lacs (cuvettes sous `water_level`), les rigoles des potagers, les puits calcinés et le puits des hameaux. Dans le code, `c.water` devient `c.oil`.
 - **Liquides étrangers** : les grandes grottes inondées du moteur, générées dans un chunk voisin, débordaient d'eau ou de lave dans une cave déjà creusée. On l'a constaté avec 21 nœuds d'eau qui coulaient à une jointure de chunks. Désormais, autour du chunk, tout liquide étranger trouvé dans le creux de la cave devient de l'air, ou de l'huile sous le niveau du lac (`clean_edges` + `in_hollow` dans `mapgen.lua`). Vérifié : plus aucun nœud étranger dans l'air de la cave.
+
+## v3 : la Fun frite (demande de l'utilisatrice, 2026-12-06)
+
+D'après sa fiche « La Frite sauvage » : une petite frite vivante, joyeuse, un peu dérangée et **inoffensive**, qui se déplace en essaim, curieuse et espiègle. Cette demande lève l'exclusion des mobs **pour cette créature inoffensive seulement**.
+
+- **Nom** : Fun frite (en : « Fun Fry »), `cavepatate:fun_fry`, dans src/mobs.lua, seulement avec Mobs Redo.
+- **Modèle** `models/cavepatate_fun_fry.b3d`, animé, généré par `.claude/models_src/gen_fun_fry.py`, avec la texture et l'icône d'œuf. Silhouette :
+  - un bâtonnet au sommet en gradin, de petits bras cubiques et des jambes avec pied ;
+  - un visage en relief : grands blancs d'yeux en saillie dont le bord du haut descend vers l'intérieur, **sans sourcils** (jugés renfrognés par l'utilisatrice), hautes pupilles noires qui louchent au repos, grand sourire en D et langue rose en relief qui gigote ;
+  - un corps en mosaïque de voxels jaunes aux arêtes ombrées (la texture mouchetée texel par texel a été jugée trop granuleuse).
+  Animations : `stand`, `walk`, `run`, `jump` (sans boucle) et `die` (tombe sur le dos et ferme les yeux).
+- **Regard animé** par surcharges d'os absolues (Luanti 5.9+ ; un client plus ancien voit les pupilles au bon endroit). Rien n'est envoyé si aucun joueur n'est à 16 nœuds ou moins.
+  - Elle suit des yeux le joueur le plus proche à 8 nœuds ou moins, et jette des coups d'œil au-delà.
+  - Elle cligne, et louche souvent ou quand le joueur est sous son nez.
+  - Elle ferme les yeux de joie (^ ^) en sautant et les plisse quand on la frappe.
+- **Comportement** : `passive`, `runaway`, aucun dégât, 6 à 8 PV.
+  - Une frite frappée fuit, et ses voisines à 8 nœuds ou moins fuient aussi.
+  - Elle suit la patate et les frites (`view_range` 8).
+  - Les frites sautent ensemble à l'approche d'un joueur, et une frite isolée rejoint le groupe.
+  - Elle lâche 1 ou 2 `potato_sticks`, et a un œuf en créatif.
+- **Apparition** : le marqueur `cavepatate:fun_fry_spawn` (toujours enregistré) est posé derrière la porte de chaque chaumière. `cavepatate.spawn_fun_fries` fait apparaître 2 ou 3 frites, sur des cases distinctes, s'il y en a moins de 2 à 10 nœuds. Elle est appelée par un LBM `run_at_every_load = true` à chaque activation, ou par le générateur si le bloc est déjà actif au moment de la génération. Avec `remove_far_mobs` (défaut de Mobs Redo), le hameau se repeuple à chaque visite.
+
+### Correctifs apportés avec la v3
+
+- **Marqueurs** : `put` note les coffres et les foyers (`ctx.markers`). Après l'écriture du chunk, les coffres sont garnis tout de suite (`cavepatate.fill_loot`) : Luanti ne garantit pas qu'un LBM voie ce que produit le générateur, car un bloc peut être actif avant d'être généré. Le LBM reste en secours.
+- **Potagers** :
+  - les jeunes plants (`potato_3`) ont leur minuterie démarrée après l'écriture, car le LBM de Farming Redo, à `run_at_every_load = false`, ne tourne jamais sur un bloc neuf ;
+  - l'huile n'étant pas de l'eau, une source d'eau cachée sous la rigole garde la terre humide ;
+  - une lumière de culture invisible (`cavepatate:field_light`, niveau 14 fixe) au-dessus de la rigole éclaire tous les rangs à 12 au moins, ce que demande Farming Redo.
+- `cave_light` vaut 14 par défaut, comme l'annoncent `settingtypes.txt` et cave.lua (il valait 13).
+- Mesures sur la graine 4242, à l'identique en 5.18 et 5.15.1 :
+  - cave (−1153, −3746, −4414) : 3 hameaux et 11 chaumières, chacune avec un foyer ;
+  - 14 coffres garnis dès la génération, aucun marqueur en attente ;
+  - 12 jeunes plants sur 12 avec leur minuteur, et 40 cases de terre humide sur 40 éclairées à 12 ou plus ;
+  - 25 à 29 frites apparues après chargement des foyers ;
+  - aucune erreur.
 
 ## Mesures (Luanti 5.18, mapgen v7, graine de test)
 

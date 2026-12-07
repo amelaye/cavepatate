@@ -2,8 +2,8 @@
 
 Mod **`cavepatate`** pour **Luanti** (ex-Minetest), jeu **Minetest Game** + **Farming Redo**.
 
-**Vision** : une **grande cave thématique « pomme de terre »**, générée sous terre dans le **monde normal**, inspirée de l'esprit de la *Poisonous Potato Update* de Minecraft. Le mod comprend la génération de la cave, ses **blocs** et ses **structures**.
-**Hors périmètre** : dimension, portail, mobs, ambre (sous toutes ses formes), nuages, piliers naturels, tout ce qui n'est pas la patate ou ses dérivés.
+**Vision** : une **grande cave thématique « pomme de terre »**, générée sous terre dans le **monde normal**, inspirée de l'esprit de la *Poisonous Potato Update* de Minecraft. Le mod comprend la génération de la cave, ses **blocs**, ses **structures** (dont les hameaux) et une seule créature inoffensive, la **Fun frite** (Mobs Redo, facultatif).
+**Hors périmètre** : dimension, portail, créature hostile (seule créature : la Fun frite, inoffensive, voulue par l'utilisatrice ; aucune autre sans sa demande), ambre (sous toutes ses formes), nuages, piliers naturels, tout ce qui n'est pas la patate ou ses dérivés.
 **Originalité** : on reprend des *types* de blocs et une ambiance (roche-patate, blocs de patate, patate empoisonnée, racines, arbres-patates, ruines), **jamais** les noms, textures ou plans de structures de Minecraft.
 
 Spécifications : `.claude/specs/SPEC.md` (validée par l'utilisateur) et plan `.claude/specs/PLAN.md`.
@@ -35,9 +35,11 @@ src/structures.lua        constructeurs procéduraux (jamais hors du chunk)
 src/hamlets.lua           hameaux : repère local (Frame), formes (shape), chaumière, église, place, potagers, chemins
 src/mapgen.lua            on_generated : keep_copy + clean_edges (autres mods, liquides) + carve + decorate
 src/ambience.lua          brume dorée légère + saturation quand un joueur est dans une cave (rendues à la sortie)
-src/loot.lua              LBM : marqueurs -> coffres garnis
+src/loot.lua              marqueurs -> coffres garnis (cavepatate.fill_loot, appelée après l'écriture du chunk ; LBM en secours)
+src/mobs.lua              Fun frite (Mobs Redo, sinon rien) : regard animé, apparition dans les chaumières
 src/commands.lua          /cavepatate : coordonnées du centre de la cave la plus proche (privilège teleport, comme /candycave)
 textures/                 cavepatate_<objet>[_<face>].png (16×16, originales ; sources dans .claude/textures_src/)
+models/                   cavepatate_fun_fry.b3d (généré par .claude/models_src/gen_fun_fry.py, avec sa texture)
 locale/                   template.txt + cavepatate.fr.tr
 ```
 
@@ -45,14 +47,16 @@ locale/                   template.txt + cavepatate.fr.tr
 
 - Luanti **5.18.0** : `~/Downloads/luanti.app/Contents/MacOS/luanti` (variable `LUANTI_BIN` pour en changer)
 - Données utilisateur : `~/Library/Application Support/minetest/` (jeu `minetest_game`, `mods/`, `worlds/`)
-- Farming Redo : **à installer** dans `~/Library/Application Support/minetest/mods/farming`, puis ajouter `farming` dans `.claude/test_mods.txt`. Pour le test headless sans l'installer : `EXTRA_WORLDMODS=<chemin d'un clone> load_test.sh`
+- Farming Redo : **installé** dans `~/Library/Application Support/minetest/mods/farming` (clone de codeberg.org/tenplus1/farming), activé dans `.claude/test_mods.txt`. Il remplace le farming de MTG (avertissement « Mod name conflict » attendu).
+- Mobs Redo : **installé** dans `~/Library/Application Support/minetest/mods/mobs` (version 20261114, origine codeberg.org/tenplus1/mobs_redo), activé dans `.claude/test_mods.txt`. Pour tester sans l'un d'eux, le retirer le temps du test.
 - LuaJIT 2.1 présent · luacheck absent (`brew install luacheck` recommandé ; sinon fallback LuaJIT)
 - Python 3 (sans PIL) pour les scripts de textures et de traduction
 - **Windows** (installation portable `c:\luanti-5.14\luanti-5.14.0-win64`, mod dans `mods/cavepatate`) : Luanti **5.14**, Farming Redo, More Blocks, caverealms, everness… installés dans `mods/`. `load_test.sh` y trouve `bin/luanti.exe` ; passer les mods par `EXTRA_WORLDMODS` avec des chemins `/c/...` (le `:` de `c:/` sert de séparateur). Python 3.10 sous **`python`** (pas `python3`, qui ouvre le Microsoft Store) : `update_translations.py` et `pixelart.py` marchent. **Ni LuaJIT ni luacheck** : `lint.sh` est indisponible.
 
 ## Compatibilité
 
-- **Luanti ≥ 5.8** (minimum de MTG) tant que la version du serveur cible est inconnue. API récentes protégées : `core.get_value_noise_map or core.get_perlin_map` et `core.get_value_noise or core.get_perlin` (renommés en 5.12), `core.features.*`. Génération dans le main env (comme Friandises).
+- **Serveur cible : *Amelaye in Minerland* (AIM), Luanti 5.15.1, Linux.** Tester aussi sur 5.15.1 : `LUANTI_BIN=~/Documents/Passionphoto/.deps/luanti/luanti.app/Contents/MacOS/luanti`. Aucune API postérieure à 5.15 sans repli.
+- **Luanti ≥ 5.8** (minimum de MTG) gardé tant que les replis ne coûtent rien. API récentes protégées : `core.get_value_noise_map or core.get_perlin_map` et `core.get_value_noise or core.get_perlin` (renommés en 5.12), `core.features.*`. Génération dans le main env (comme Friandises).
 - Fonctionne sous tous les mapgens de MTG. Rien n'est généré en `singlenode`.
 - Patates : Farming Redo (`farming.mod == "redo"`). `farming:potato` (groupe `food_potato`) et les dérivés `farming:baked_potato`, `potato_salad`, `potato_omelet`, `spanish_potatoes`, `samosa`. Données vérifiées : `.claude/reference/farming_redo_potato.md`. Sans Farming Redo, ou avec la patate désactivée, le mod se charge et la cave se génère quand même. Seuls les contenus liés aux items de farming sont omis.
 
@@ -73,6 +77,7 @@ locale/                   template.txt + cavepatate.fr.tr
 | Test de chargement headless (monde temporaire hors projet) | `.claude/skills/luanti-test/scripts/load_test.sh [secondes]` |
 | Traductions | `python3 .claude/skills/luanti-i18n/scripts/update_translations.py [--check]` |
 | Textures `.claude/textures_src/*.px` → `textures/` | `python3 .claude/skills/luanti-textures/scripts/pixelart.py build .claude/textures_src` |
+| Modèle et texture de la Fun frite → `models/`, `textures/` | `python3 .claude/models_src/gen_fun_fry.py` |
 | Monde de dev (lien du mod, `--new` recrée, `--launch` lance) | `.claude/skills/luanti-play/scripts/dev_world.sh [--new] [--launch]` |
 
 ## Workflow
@@ -87,5 +92,4 @@ Documentation hors-ligne : `.claude/reference/README.md`.
 
 ## Questions ouvertes
 
-- Version de Luanti du **serveur** cible (le client local est en 5.18) ?
 - Licence du code et des médias (MTG : LGPL 2.1 pour le code, CC BY-SA 3.0 pour les médias) ?

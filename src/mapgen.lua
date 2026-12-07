@@ -79,6 +79,9 @@ local function init_ids()
 		loot_rich = n("loot_rich"),
 		crop = opt_id("farming:potato_4"),
 		crop3 = opt_id("farming:potato_3"),
+		water = opt_id("default:water_source"),
+		field_light = n("field_light"),
+		fun_fry_spawn = n("fun_fry_spawn"),
 		dry_shrub = opt_id("default:dry_shrub"),
 		ladder = opt_id("default:ladder_wood"),
 		rail = opt_id("carts:rail"),
@@ -618,6 +621,36 @@ local function touches(cav, minp, maxp)
 		and maxp.z >= cav.z - cav.ext.z and minp.z <= cav.z + cav.ext.z
 end
 
+-- Marqueurs posés par les structures (coffres, foyers des Fun frites)
+local MARKS
+
+-- Après l'écriture du chunk (main env) :
+-- * minuterie des jeunes plants : Luanti n'exécute jamais un LBM à run_at_every_load =
+--   false (celui de Farming Redo) sur un bloc neuf, ils ne pousseraient jamais ;
+-- * marqueurs : un bloc peut être actif avant d'être généré, et un LBM ne voit pas
+--   toujours ce que produit le générateur. Les coffres sont garnis tout de suite ; les
+--   Fun frites apparaissent tout de suite si le bloc est déjà actif (sinon le LBM de
+--   mobs.lua s'en charge à l'activation).
+local function after_write(ctx)
+	local farming = rawget(_G, "farming")
+	if farming and farming.start_seed_timer then
+		for _, pos in ipairs(ctx.growing) do
+			farming.start_seed_timer(pos)
+		end
+	end
+	for _, pos in ipairs(ctx.markers) do
+		local node = core.get_node(pos).name
+		if node == "cavepatate:fun_fry_spawn" then
+			if cavepatate.spawn_fun_fries and core.compare_block_status
+					and core.compare_block_status(pos, "active") then
+				core.after(0, cavepatate.spawn_fun_fries, pos)
+			end
+		elseif cavepatate.fill_loot then
+			cavepatate.fill_loot(pos)
+		end
+	end
+end
+
 core.register_on_generated(function(minp, maxp, blockseed)
 	local near = caves_near(minp, maxp)
 	if not near then
@@ -625,6 +658,9 @@ core.register_on_generated(function(minp, maxp, blockseed)
 	end
 	if not c then
 		init_ids()
+	end
+	if not MARKS then
+		MARKS = { [c.loot] = true, [c.loot_rich] = true, [c.fun_fry_spawn] = true }
 	end
 	if not MATERIALS then
 		materials()
@@ -651,7 +687,7 @@ core.register_on_generated(function(minp, maxp, blockseed)
 			caves[#caves + 1] = cav
 		end
 	end
-	local carved = false
+	local carved, ctx = false, nil
 	if #caves > 0 then
 		vm:get_param2_data(p2data)
 		local sx, sy, sz = maxp.x - minp.x + 1, maxp.y - minp.y + 1, maxp.z - minp.z + 1
@@ -659,9 +695,11 @@ core.register_on_generated(function(minp, maxp, blockseed)
 		warp_map:get_3d_map_flat(minp, warp_buf)
 		vein_map:get_3d_map_flat(minp, vein_buf)
 
-		local ctx = {
+		ctx = {
 			data = data, p2 = p2data, minp = minp, maxp = maxp, sx = sx, sy = sy,
 			area = area, pr = PcgRandom(blockseed), c = c, reserved = {},
+			-- marqueurs (coffres, chaumières) et jeunes plants, traités après l'écriture
+			marks = MARKS, markers = {}, growing = {},
 		}
 		nspots = 0
 		for _, cav in ipairs(caves) do
@@ -695,5 +733,8 @@ core.register_on_generated(function(minp, maxp, blockseed)
 	vm:calc_lighting()
 	vm:write_to_map()
 	vm:update_liquids()
+	if ctx then
+		after_write(ctx)
+	end
 	cavepatate.last_gen_us = core.get_us_time() - t0
 end)

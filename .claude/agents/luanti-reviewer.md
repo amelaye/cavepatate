@@ -17,6 +17,6 @@ Checklist :
 4. **Blocs** : `is_ground_content` correct, groupes de minage présents, sons MTG, `paramtype = "light"` pour les blocs non pleins ou lumineux, `light_source` ≤ 14.
 5. **Sécurité et jeu** : `core.is_protected` dans les callbacks qui modifient le monde ; aucun moyen de dupliquer des items ; butin équilibré.
 6. **Qualité** : globales parasites, code mort, duplication, chaînes non traduites ou concaténées, textures référencées absentes de `textures/`.
-7. **Périmètre** : pas de dimension, de portail, de mobs, ni de contenu hors patate ; aucun nom, texture ou plan copié de Minecraft ; aucun fichier hors-mod à la racine, aucun mod annexe.
+7. **Périmètre** : pas de dimension, de portail, de créature hostile (seule créature : la Fun frite, inoffensive, voulue par l'utilisatrice ; aucune autre sans sa demande), ni de contenu hors patate ; aucun nom, texture ou plan copié de Minecraft ; aucun fichier hors-mod à la racine, aucun mod annexe.
 
 Format du rapport, du plus grave au moins grave : `[BLOQUANT|IMPORTANT|MINEUR] fichier:ligne — problème — scénario concret qui casse — correction suggérée`. Ne signale que ce que tu as vérifié dans le code. Termine par un verdict : « prêt » ou « à corriger ».

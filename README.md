@@ -1,6 +1,6 @@
 # Cavepatate: potato caves for Luanti
 
-Mod for [Luanti](https://www.luanti.org) / Minetest Game that generates huge underground **potato caves**, in the spirit of Minecraft's *Poisonous Potato Update*. Everything is original: no dimension, no portal, no mobs, and none of that game's names, textures or structure layouts.
+Mod for [Luanti](https://www.luanti.org) / Minetest Game that generates huge underground **potato caves**, in the spirit of Minecraft's *Poisonous Potato Update*. Everything is original: no dimension, no portal, no hostile mobs, and none of that game's names, textures or structure layouts.
 
 ## What it generates
 
@@ -21,7 +21,7 @@ Lens-shaped caverns about 240 to 400 nodes wide, with 100 to 120 nodes of open h
   - one **buried colosseum** per cave, in baked, stale and charred potato bricks.
 
   Silos, mineshafts and the colosseum hold chests.
-- **Hamlets**: every cave has two or three, on its flattest, driest ground (preferably in the Fields and the Grove). Each has a small square with a frying-oil basin around a monumental potato, and lamp posts, a **church** with a bell tower (pews, raised choir, altar, a rich chest), three or four furnished **brick cottages** (sloped roofs, door, windows, fryer or slicer, a chest), fenced vegetable gardens and paths. Roofs and furniture use More Blocks shapes when available, Minetest Game stairs and slabs otherwise.
+- **Hamlets**: every cave has two or three, on its flattest, driest ground (preferably in the Fields and the Grove). Each has a small square with a frying-oil basin around a monumental potato, and lamp posts, a **church** with a bell tower (pews, raised choir, altar, a rich chest), three or four furnished **brick cottages** (sloped roofs, door, windows, fryer or slicer, a chest), fenced vegetable gardens (lit and watered from below, so replanted potatoes grow) and paths. With Mobs Redo, **Fun Fries** live in the cottages (see below). Roofs and furniture use More Blocks shapes when available, Minetest Game stairs and slabs otherwise.
 
 `/cavepatate` (requires the `teleport` privilege) shows the coordinates of the nearest cave's centre.
 
@@ -59,6 +59,15 @@ Stone, bricks and planks come as stairs and slabs, or with **More Blocks** in ev
 | `cavepatate_cavity_ambience` | true | Light golden haze and slightly more vivid colours inside the caves |
 | `cavepatate_cavity_hamlets` | 3 | Maximum number of hamlets per cave (1 to 3; every cave has at least one) |
 
+## Fun Fry (with Mobs Redo)
+
+A small living fry, cheerful, a bit unhinged and **harmless**, that moves around in swarms. Fun Fries live in the hamlet cottages: whenever a cottage is loaded, a few of them come back if fewer than two are around.
+
+- They follow a player holding a potato or fries, and follow you with their eyes: they glance around, blink, go cross-eyed now and then, and close their eyes with joy when they jump.
+- When a player comes near, the fries around get excited and jump together.
+- They never attack. Hit one and it flees, and so do the fries around it. A Fun Fry drops 1 or 2 raw potato sticks.
+- Spawn egg in creative mode.
+
 ## Dependencies
 
-`default` and `farming` (made for [Farming Redo](https://codeberg.org/tenplus1/farming), which provides potatoes). Optional: `stairs`, `walls`, `doors`, `dye`, `vessels`, `bucket`, `moreblocks`, `friandises` (potato caves never overlap its candy cavities), and `caverealms` / `everness` (generated before the caves, so that their cave decorations never float inside them). Requires Luanti 5.8 or later; tested with Luanti 5.18.
+`default` and `farming` (made for [Farming Redo](https://codeberg.org/tenplus1/farming), which provides potatoes). Optional: `stairs`, `walls`, `doors`, `dye`, `vessels`, `bucket`, `moreblocks`, `mobs` ([Mobs Redo](https://codeberg.org/tenplus1/mobs_redo), for the Fun Fry), `friandises` (potato caves never overlap its candy cavities), and `caverealms` / `everness` (generated before the caves, so that their cave decorations never float inside them). Requires Luanti 5.8 or later; tested with Luanti 5.15.1 and 5.18.

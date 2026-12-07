@@ -62,7 +62,8 @@ craft({ output = name("peel_carpet") .. " 6", recipe = { { PEEL, PEEL, PEEL } } 
 craft({ output = name("peel_block"), recipe = { { PEEL, PEEL, PEEL }, { PEEL, PEEL, PEEL }, { PEEL, PEEL, PEEL } } })
 craft({ output = PEEL .. " 9", recipe = { { name("peel_block") } } })
 for _, col in ipairs(cavepatate.peel_colors) do
-	craft({ type = "shapeless", output = name("peel_block_" .. col[1]), recipe = { "group:peel_block", "dye:" .. col[1] } })
+	craft({ type = "shapeless", output = name("peel_block_" .. col[1]),
+		recipe = { "group:peel_block", "dye:" .. col[1] } })
 end
 craft({ type = "shapeless", output = name("blighted_peel_block"), recipe = { "group:peel_block", BLIGHTED, BLIGHTED } })
 craft({ type = "cooking", output = name("hash_brown"), recipe = PEEL })

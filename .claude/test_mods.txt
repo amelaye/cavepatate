@@ -3,3 +3,5 @@
 # Les mods de Minetest Game (default, farming MTG…) sont chargés automatiquement.
 # Exemple, pour Farming Redo (qui remplace le farming de MTG et apporte les patates) :
 # farming
+farming
+mobs

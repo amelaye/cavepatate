@@ -9,7 +9,7 @@ Architecture éprouvée, calquée sur le mod Friandises du même auteur (`~/Docu
 
 ## 0. Principes non négociables
 
-- Monde normal : pas de dimension, pas de portail, pas de mobs. Contenu original, sans nom, texture ou plan copié de Minecraft.
+- Monde normal : pas de dimension, pas de portail, pas de créature hostile (seule créature : la Fun frite, inoffensive, voulue par l'utilisatrice ; aucune autre sans sa demande). Contenu original, sans nom, texture ou plan copié de Minecraft.
 - **Déterministe** : `PcgRandom(blockseed)` dans le générateur, `PcgRandom(graine, cx, cz)` pour le placement. Jamais de `math.random`.
 - Toute grandeur utilisée par plusieurs chunks (cave, sol, biome, site de l'arène) se calcule par une **fonction pure** de `src/cave.lua`, à partir de bruits ponctuels. Chaque chunk obtient ainsi la même réponse.
 - Une structure **n'écrit jamais hors de minp..maxp** : `fits()` sinon abandon, puis `reserve()` de son emprise.

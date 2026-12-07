@@ -302,7 +302,7 @@ core.register_node(name("hanging_root"), {
 	selection_box = { type = "fixed", fixed = { -0.25, -0.5, -0.25, 0.25, 0.5, 0.25 } },
 	groups = { snappy = 3, oddly_breakable_by_hand = 3, flammable = 2 },
 	sounds = leaves_sounds,
-	after_dig_node = function(pos, oldnode, oldmetadata, digger)
+	after_dig_node = function(pos, _, _, digger)
 		drop_chain_below(pos, digger, name("hanging_root"))
 	end,
 })
@@ -319,7 +319,7 @@ core.register_node(name("strong_root"), {
 	node_box = { type = "fixed", fixed = { -3 / 16, -0.5, -3 / 16, 3 / 16, 0.5, 3 / 16 } },
 	groups = { choppy = 3, oddly_breakable_by_hand = 2 },
 	sounds = default.node_sound_wood_defaults(),
-	after_dig_node = function(pos, oldnode, oldmetadata, digger)
+	after_dig_node = function(pos, _, _, digger)
 		drop_chain_below(pos, digger, name("strong_root"))
 	end,
 })
@@ -423,7 +423,7 @@ core.register_node(name("cave_light"), {
 	buildable_to = true,
 	floodable = true,
 	light_source = math.max(0, math.min(core.LIGHT_MAX,
-		tonumber(core.settings:get("cavepatate_cavity_light")) or 13)),
+		tonumber(core.settings:get("cavepatate_cavity_light")) or 14)),
 	drop = "",
 	on_blast = function() end,
 	groups = { not_in_creative_inventory = 1 },
@@ -446,3 +446,41 @@ for _, kind in ipairs({ "loot", "loot_rich" }) do
 		groups = { not_in_creative_inventory = 1 },
 	})
 end
+
+-- Lumière invisible des potagers des hameaux, au-dessus de leur rigole : niveau 14 fixe,
+-- quel que soit cavity_light, pour que les cultures de Farming Redo (qui demandent 12 au
+-- moins au niveau du plant) poussent sur tous les rangs.
+core.register_node(name("field_light"), {
+	description = S("Field Light"),
+	drawtype = "airlike",
+	paramtype = "light",
+	sunlight_propagates = true,
+	walkable = false,
+	pointable = false,
+	diggable = false,
+	buildable_to = true,
+	floodable = true,
+	is_ground_content = false,
+	light_source = core.LIGHT_MAX,
+	drop = "",
+	on_blast = function() end,
+	groups = { not_in_creative_inventory = 1 },
+})
+
+-- Marqueur d'apparition des Fun frites, dans les chaumières des hameaux : invisible et
+-- permanent, toujours enregistré (même sans Mobs Redo, pour que les mondes ne gardent pas
+-- de nœuds inconnus). mobs.lua y fait apparaître les frites.
+core.register_node(name("fun_fry_spawn"), {
+	description = S("Fun Fry Home"),
+	drawtype = "airlike",
+	paramtype = "light",
+	sunlight_propagates = true,
+	walkable = false,
+	pointable = false,
+	diggable = false,
+	buildable_to = true,
+	is_ground_content = false,
+	drop = "",
+	on_blast = function() end,
+	groups = { not_in_creative_inventory = 1 },
+})

@@ -41,7 +41,7 @@ end
 
 -- Transforme l'objet tenu (clic droit) selon `recipes` : { [entrée] = { n, sorties... } }.
 local function station(recipes, sound)
-	return function(pos, node, clicker, itemstack)
+	return function(pos, _, clicker, itemstack)
 		local r = recipes[itemstack:get_name()]
 		if not r or itemstack:get_count() < r[1] or not can_use(pos, clicker) then
 			return itemstack
@@ -126,7 +126,7 @@ for _, state in ipairs({ "off", "on" }) do
 		drop = name("tuber_battery_off"),
 		groups = { cracky = 2, not_in_creative_inventory = on and 1 or nil },
 		sounds = metal_sounds,
-		on_rightclick = function(pos, node, clicker, itemstack)
+		on_rightclick = function(pos, _, clicker, itemstack)
 			if can_use(pos, clicker) then
 				core.swap_node(pos, { name = name("tuber_battery_" .. (on and "off" or "on")) })
 				core.sound_play("default_place_node_metal", { pos = pos, gain = 0.4 }, true)
@@ -199,7 +199,7 @@ core.register_node(name("floatater"), {
 	is_ground_content = false,
 	groups = { choppy = 2, oddly_breakable_by_hand = 2 },
 	sounds = default.node_sound_dirt_defaults(),
-	on_rightclick = function(pos, node, clicker, itemstack)
+	on_rightclick = function(pos, _, clicker, itemstack)
 		if can_use(pos, clicker) then
 			core.get_meta(pos):set_int("travel", 0)
 			core.get_node_timer(pos):start(FLOAT_STEP)

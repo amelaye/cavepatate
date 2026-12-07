@@ -25,11 +25,17 @@ local function get(ctx, x, y, z)
 	end
 end
 
+-- Les marqueurs (coffres, chaumières : ctx.marks[cid]) sont notés dans ctx.markers : le
+-- générateur les traite juste après l'écriture du chunk (mapgen.lua), car un LBM ne voit
+-- pas toujours ce que le générateur produit.
 local function put(ctx, x, y, z, cid, param2)
 	if inside(ctx, x, y, z) then
 		local vi = ctx.area:index(x, y, z)
 		ctx.data[vi] = cid
 		ctx.p2[vi] = param2 or 0
+		if ctx.marks and ctx.marks[cid] then
+			ctx.markers[#ctx.markers + 1] = { x = x, y = y, z = z }
+		end
 	end
 end
 
@@ -80,7 +86,7 @@ local function chest_facedir(fx, fz)
 end
 
 -- Outils partagés avec les hameaux (hamlets.lua)
-st.get, st.put, st.fits, st.reserve = get, put, fits, reserve
+st.get, st.put, st.fits, st.reserve, st.inside = get, put, fits, reserve, inside
 
 -- Brin de racines pendantes vers le bas depuis (x, y, z), sur `len` nœuds d'air.
 local function root_strand(ctx, x, y, z, len)

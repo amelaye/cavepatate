@@ -1,6 +1,6 @@
--- Coffres des ruines. Le générateur ne peut pas remplir d'inventaire : il pose des
--- marqueurs invisibles (cavepatate:loot, cavepatate:loot_rich) qu'un LBM remplace
--- par un coffre garni dès que le bloc devient actif.
+-- Coffres des ruines. Le VoxelManip du générateur ne peut pas remplir d'inventaire : il
+-- pose des marqueurs invisibles (cavepatate:loot, cavepatate:loot_rich), remplacés par un
+-- coffre garni juste après l'écriture du chunk (mapgen.lua), ou à défaut par un LBM.
 -- run_at_every_load = true : Luanti n'exécute jamais un LBM « une fois » sur un bloc
 -- fraîchement généré. Le marqueur disparaissant, le coffre n'est garni qu'une fois.
 
@@ -50,18 +50,29 @@ local function fill(inv, pr, list)
 	end
 end
 
+--- Remplace le marqueur en pos par un coffre garni (rien si ce n'est pas un marqueur).
+function cavepatate.fill_loot(pos)
+	local node = core.get_node(pos)
+	if node.name ~= "cavepatate:loot" and node.name ~= "cavepatate:loot_rich" then
+		return
+	end
+	local rich = node.name == "cavepatate:loot_rich"
+	core.set_node(pos, { name = "default:chest", param2 = node.param2 % 4 })
+	local inv = core.get_meta(pos):get_inventory()
+	if inv:get_size("main") == 0 then
+		inv:set_size("main", 8 * 4)
+	end
+	fill(inv, PcgRandom(core.hash_node_position(pos)), rich and RICH or COMMON)
+end
+
+-- Le générateur garnit lui-même les coffres juste après avoir écrit le chunk
+-- (mapgen.lua) : Luanti ne garantit pas qu'un LBM voie ce que le générateur produit (un
+-- bloc peut être actif avant d'être généré). Ce LBM reste pour les marqueurs des chunks
+-- générés avant cela.
 core.register_lbm({
 	label = "Cavepatate: fill ruin chests",
 	name = "cavepatate:fill_loot",
 	nodenames = { "cavepatate:loot", "cavepatate:loot_rich" },
 	run_at_every_load = true,
-	action = function(pos, node)
-		local rich = node.name == "cavepatate:loot_rich"
-		core.set_node(pos, { name = "default:chest", param2 = node.param2 % 4 })
-		local inv = core.get_meta(pos):get_inventory()
-		if inv:get_size("main") == 0 then
-			inv:set_size("main", 8 * 4)
-		end
-		fill(inv, PcgRandom(core.hash_node_position(pos)), rich and RICH or COMMON)
-	end,
+	action = cavepatate.fill_loot,
 })

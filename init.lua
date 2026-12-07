@@ -33,6 +33,7 @@ load("hamlets")
 load("mapgen")
 load("ambience")
 load("loot")
+load("mobs")
 load("commands")
 
 if not cavepatate.farming_redo then

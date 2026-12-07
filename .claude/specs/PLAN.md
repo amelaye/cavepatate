@@ -70,3 +70,8 @@ Fait quand : la génération headless ne montre plus d'eau dans la cave, et l'hu
 - Revue (agent luanti-reviewer) : points traités : décorations de plafond dans les maisons, portes au niveau de la place, remise des bords limitée à la coque et au creux, profileur, haut de porte double, `is_ground_content` des marqueurs, réglage 1 à 3, petits chunks, exports inutiles, bassin et patate monumentale au lieu du puits. Laissés et documentés : param2 non remis, liquides posés par un joueur près d'un chunk non généré, terre humide qui sèche, limite Everness 5.9+, cohabitation avec paleocave (même profondeur) à arbitrer.
 - Lint indisponible sur la machine Windows (ni LuaJIT ni luacheck) ; Python 3.10 est là, sous `python`.
 - À faire en jeu (nouveau monde) : `/cavepatate`, portes, coffres, lumière, toits, raccords.
+
+## T09 — Fun frite (modèle, regard, mob, apparition) et correctifs des potagers   [fait, sauf la visite en jeu]
+Fichiers : src/mobs.lua, .claude/models_src/gen_fun_fry.py, models/, textures/, src/nodes.lua, src/hamlets.lua, src/structures.lua, src/mapgen.lua, src/loot.lua, mod.conf, init.lua, locale/
+Fait : voir SPEC.md (v3). Lint 0, chargement OK en 5.18 et 5.15.1 avec et sans Farming Redo et Mobs Redo, sonde de génération OK.
+Reste : vérifier en jeu les animations et le regard (`/luanti-play --new --launch`).

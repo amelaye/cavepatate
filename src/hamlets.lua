@@ -240,6 +240,8 @@ function st.cottage(ctx, x, y, z, face, pr)
 	F:put(W - 2, 1, D - 2, c.peel_block)
 	F:put(1, 0, D - 2, c.loot, 0)
 	F:put_raw(cx, 3, mid, c.tuber_fruit, 1)
+	-- foyer des Fun frites (mobs.lua), juste derrière la porte
+	F:put_raw(cx, 0, 1, c.fun_fry_spawn)
 
 	reserve(ctx, x0, y0, z0, x1, y1, z1)
 	no_decor(ctx, x0, z0, x1, z1)
@@ -441,6 +443,10 @@ end
 
 -- Potager clos entre (x1, z1) et (x2, z2) au niveau y : terre labourée humide, rigole
 -- d'huile, plants de patates, barrière de tubercule et portillon en (gx, gz).
+-- L'huile n'est pas de l'eau : une source d'eau cachée sous la rigole garde la terre
+-- humide (Farming Redo l'assèche sans eau à 3 nœuds), et une lumière de culture (14)
+-- au-dessus éclaire tous les rangs à 12 au moins. Les jeunes plants sont notés pour que
+-- le générateur démarre leur minuterie (ctx.growing).
 local function garden(ctx, x1, z1, x2, z2, y, gx, gz, pr)
 	local c = ctx.c
 	x1, x2, z1, z2 = min(x1, x2), max(x1, x2), min(z1, z2), max(z1, z2)
@@ -454,12 +460,20 @@ local function garden(ctx, x1, z1, x2, z2, y, gx, gz, pr)
 			local border = x == x1 or x == x2 or z == z1 or z == z2
 			local top = border and c.tuber_soil or (z == midz and c.oil or c.farmland_wet)
 			settle(ctx, x, y - 1, z, top, 3, c.starchstone)
+			if not border and z == midz then
+				put(ctx, x, y - 2, z, c.water or c.starchstone)
+				put(ctx, x, y, z, c.field_light)
+			end
 			if x == gx and z == gz then
 				put(ctx, x, y, z, c.gate or c.air, (z == z1 or z == z2) and 0 or 1)
 			elseif border then
 				put(ctx, x, y, z, post)
 			elseif z ~= midz and c.crop and pr:next(1, 4) > 1 then
-				put(ctx, x, y, z, (c.crop3 and pr:next(1, 3) == 1) and c.crop3 or c.crop, 3)
+				local young = c.crop3 and pr:next(1, 3) == 1
+				put(ctx, x, y, z, young and c.crop3 or c.crop, 3)
+				if young and ctx.growing and st.inside(ctx, x, y, z) then
+					ctx.growing[#ctx.growing + 1] = { x = x, y = y, z = z }
+				end
 			end
 		end
 	end
