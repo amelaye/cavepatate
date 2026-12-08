@@ -82,6 +82,8 @@ local function init_ids()
 		water = opt_id("default:water_source"),
 		field_light = n("field_light"),
 		fun_fry_spawn = n("fun_fry_spawn"),
+		germinator_spawn = n("germinator_spawn"),
+		patatastrophe_spawn = n("patatastrophe_spawn"),
 		dry_shrub = opt_id("default:dry_shrub"),
 		ladder = opt_id("default:ladder_wood"),
 		rail = opt_id("carts:rail"),
@@ -280,6 +282,7 @@ local FLOOR_FEATURES = {
 	[HASH] = { { "peel_cactus", 24 }, { "hash_well", 4 }, { "stalagmite", 8 },
 		{ "ruined_arch", 3 }, { "giant_potato", 4 } },
 }
+local DENS = 4 -- tentatives de terrier de Germinator par chunk (Bosquet seulement)
 local CEILING_FEATURES = {
 	[FIELDS] = { { "stalactite", 28 }, { "hanging_potato", 20 }, { "root_curtain", 15 },
 		{ "mighty_potato", 14 } },
@@ -389,6 +392,19 @@ local function decorate(ctx, cav)
 		if h.x - H >= minp.x and h.x + H <= maxp.x and h.z - H >= minp.z and h.z + H <= maxp.z
 				and h.y - cave.HAMLET_BELOW >= minp.y and h.y + cave.HAMLET_ABOVE <= maxp.y then
 			st.hamlet(ctx, h)
+		end
+	end
+
+	-- 1 ter. terriers de Germinators (Bosquet), avant les grandes structures : sinon les
+	-- arbres-tubercules ont déjà pris toute la place
+	for _ = 1, DENS do
+		local x, z = pr:next(x0, x1), pr:next(z0, z1)
+		local ci = ci_of(x, z)
+		if col_floor[ci] and col_biome[ci] == GROVE then
+			local y = floor_y(ctx, cav, x, z, ci)
+			if y then
+				st.germinator_den(ctx, x, y, z)
+			end
 		end
 	end
 
@@ -621,16 +637,22 @@ local function touches(cav, minp, maxp)
 		and maxp.z >= cav.z - cav.ext.z and minp.z <= cav.z + cav.ext.z
 end
 
--- Marqueurs posés par les structures (coffres, foyers des Fun frites)
+-- Marqueurs posés par les structures (coffres, foyers des créatures)
 local MARKS
+
+local SPAWNERS = {
+	["cavepatate:fun_fry_spawn"] = "spawn_fun_fries",
+	["cavepatate:germinator_spawn"] = "spawn_germinators",
+	["cavepatate:patatastrophe_spawn"] = "spawn_patatastrophes",
+}
 
 -- Après l'écriture du chunk (main env) :
 -- * minuterie des jeunes plants : Luanti n'exécute jamais un LBM à run_at_every_load =
 --   false (celui de Farming Redo) sur un bloc neuf, ils ne pousseraient jamais ;
 -- * marqueurs : un bloc peut être actif avant d'être généré, et un LBM ne voit pas
 --   toujours ce que produit le générateur. Les coffres sont garnis tout de suite ; les
---   Fun frites apparaissent tout de suite si le bloc est déjà actif (sinon le LBM de
---   mobs.lua s'en charge à l'activation).
+--   créatures apparaissent tout de suite si le bloc est déjà actif (sinon les LBM de
+--   mobs.lua, germinator.lua et patatastrophe.lua s'en chargent à l'activation).
 local function after_write(ctx)
 	local farming = rawget(_G, "farming")
 	if farming and farming.start_seed_timer then
@@ -640,10 +662,11 @@ local function after_write(ctx)
 	end
 	for _, pos in ipairs(ctx.markers) do
 		local node = core.get_node(pos).name
-		if node == "cavepatate:fun_fry_spawn" then
-			if cavepatate.spawn_fun_fries and core.compare_block_status
-					and core.compare_block_status(pos, "active") then
-				core.after(0, cavepatate.spawn_fun_fries, pos)
+		local spawner = SPAWNERS[node]
+		if spawner then
+			local spawn = cavepatate[spawner]
+			if spawn and core.compare_block_status and core.compare_block_status(pos, "active") then
+				core.after(0, spawn, pos)
 			end
 		elseif cavepatate.fill_loot then
 			cavepatate.fill_loot(pos)
@@ -660,7 +683,8 @@ core.register_on_generated(function(minp, maxp, blockseed)
 		init_ids()
 	end
 	if not MARKS then
-		MARKS = { [c.loot] = true, [c.loot_rich] = true, [c.fun_fry_spawn] = true }
+		MARKS = { [c.loot] = true, [c.loot_rich] = true, [c.fun_fry_spawn] = true,
+			[c.germinator_spawn] = true, [c.patatastrophe_spawn] = true }
 	end
 	if not MATERIALS then
 		materials()

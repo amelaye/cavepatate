@@ -37,6 +37,11 @@ You must be in game to use this command.=Vous devez être en jeu pour utiliser c
 No potato cave found nearby.=Aucune cave à patates à proximité.
 Nearest potato cave: @1=Cave à patates la plus proche : @1
 
+### src/germinator.lua ###
+The Germinator stays here.=Le Germinator reste ici.
+The Germinator follows you.=Le Germinator vous suit.
+Germinator=Germinator
+
 ### src/items.lua ###
 Blighted Potato=Patate vénéneuse
 Blighted Potato Slice=Tranche de patate vénéneuse
@@ -95,6 +100,11 @@ Cave Light=Lumière de cave
 Loot Marker=Marqueur de butin
 Field Light=Lumière de culture
 Fun Fry Home=Maison de Fun frite
+Germinator Den=Terrier de Germinator
+Patatastrophe Haunt=Repaire de Patatastrophe
+
+### src/patatastrophe.lua ###
+Patatastrophe=Patatastrophe
 
 ### src/shapes.lua ###
 Tuberstone Stair=Escalier en roche-tubercule

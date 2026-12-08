@@ -333,6 +333,13 @@ function st.silo(ctx, x, y, z)
 	end
 	-- coffre contre le mur opposé à la porte, face à la porte
 	put(ctx, x - ddx * (R - 1), y, z - ddz * (R - 1), c.loot, chest_facedir(ddx, ddz))
+	-- une Patatastrophe hante la réserve oubliée (patatastrophe.lua)
+	for _, p in ipairs({ { x + ddx * (R - 2), z + ddz * (R - 2) }, { x, z } }) do
+		if is_air(ctx, get(ctx, p[1], y, p[2])) then
+			put(ctx, p[1], y, p[2], c.patatastrophe_spawn)
+			break
+		end
+	end
 	reserve(ctx, x - R - 1, y - 3, z - R - 1, x + R + 1, y + H + 1, z + R + 1)
 	return true
 end
@@ -370,7 +377,47 @@ function st.shrine(ctx, x, y, z)
 	end
 	put(ctx, x, y, z, c.pedestal)
 	put(ctx, x, y + 1, z, c.glow_sprout) -- piédestal surmonté d'un germe
+	put(ctx, x, y, z + 1, c.germinator_spawn) -- des Germinators y vivent (germinator.lua)
 	reserve(ctx, x - 4, y - 2, z - 4, x + 4, y + 5, z + 4)
+	return true
+end
+
+-- Terrier de Germinator (Bosquet) : cuvette d'un nœud tapissée de pelures, bordée de
+-- germes luisants et de fleurs de tubercule ; au fond, le marqueur où apparaissent les
+-- Germinators (germinator.lua). Dans une pente, la cuvette s'ouvre dans le flanc.
+function st.germinator_den(ctx, x, y, z)
+	local pr, c = ctx.pr, ctx.c
+	if not fits(ctx, x - 2, y - 2, z - 2, x + 2, y + 2, z + 2) then
+		return false
+	end
+	if unevenness(ctx, x, z, 2) > 4 then
+		return false
+	end
+	for dz = -2, 2 do
+		for dx = -2, 2 do
+			if max(abs(dx), abs(dz)) <= 1 then
+				-- fond de terre, qui repose sur le sol même dans une pente descendante
+				for k = 3, 6 do
+					if not is_air(ctx, get(ctx, x + dx, y - k, z + dz)) then
+						break
+					end
+					put(ctx, x + dx, y - k, z + dz, c.tuber_soil)
+				end
+				put(ctx, x + dx, y - 2, z + dz, c.tuber_soil)
+				put(ctx, x + dx, y - 1, z + dz, (dx == 0 and dz == 0) and c.germinator_spawn or c.peel_carpet)
+				put(ctx, x + dx, y, z + dz, c.air)
+				put(ctx, x + dx, y + 1, z + dz, c.air)
+			elseif pr:next(1, 3) == 1 and is_air(ctx, get(ctx, x + dx, y, z + dz))
+					and not is_air(ctx, get(ctx, x + dx, y - 1, z + dz)) then
+				put(ctx, x + dx, y, z + dz, pr:next(1, 3) == 1 and c.tuber_flower or c.glow_sprout)
+			end
+		end
+	end
+	reserve(ctx, x - 2, y - 2, z - 2, x + 2, y + 2, z + 2)
+	-- les petites décorations (mapgen.lua, étape 4) prendraient le tapis pour le sol et
+	-- flotteraient un nœud trop haut : la cuvette n'en reçoit pas
+	ctx.no_decor = ctx.no_decor or {}
+	ctx.no_decor[#ctx.no_decor + 1] = { x - 1, z - 1, x + 1, z + 1 }
 	return true
 end
 
@@ -487,6 +534,9 @@ function st.farm_plot(ctx, x, y, z)
 				put(ctx, x + dx, y, z + dz, (c.crop3 and pr:next(1, 3) == 1) and c.crop3 or c.crop, 3)
 			end
 		end
+	end
+	if pr:next(1, 2) == 1 then
+		put(ctx, x - 1, y, z - 1, c.patatastrophe_spawn) -- une Patatastrophe rôde (patatastrophe.lua)
 	end
 	reserve(ctx, x - 1, y - 2, z - 1, x + w, y + 2, z + d)
 	return true

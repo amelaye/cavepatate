@@ -1,6 +1,6 @@
 # Cavepatate: potato caves for Luanti
 
-Mod for [Luanti](https://www.luanti.org) / Minetest Game that generates huge underground **potato caves**, in the spirit of Minecraft's *Poisonous Potato Update*. Everything is original: no dimension, no portal, no hostile mobs, and none of that game's names, textures or structure layouts.
+Mod for [Luanti](https://www.luanti.org) / Minetest Game that generates huge underground **potato caves**, in the spirit of Minecraft's *Poisonous Potato Update*. Everything is original: no dimension, no portal, no hostile mobs (its three creatures are harmless), and none of that game's names, textures or structure layouts.
 
 ## What it generates
 
@@ -68,6 +68,28 @@ A small living fry, cheerful, a bit unhinged and **harmless**, that moves around
 - They never attack. Hit one and it flees, and so do the fries around it. A Fun Fry drops 1 or 2 raw potato sticks.
 - Spawn egg in creative mode.
 
+## Germinator (with Mobs Redo)
+
+A potato cave creature on four curved root legs, with glowing green eyes and pale sprouts on its back. It looks scary, but it is a **harmless** coward. Germinators live in small dens lined with peels in the Grove, and around the sprout shrines.
+
+- **Plays dead**: walk up to it too fast and it folds its legs, switches its eyes off and lies still like a potato. It gets up once you leave it alone. Sneaking players, players holding a Mighty Potato or a Blighted Potato, and its owner do not scare it.
+- **Shearing**: right-click it with Mobs Redo shears to get 1 to 3 Glowing Sprouts. They grow back in five minutes. (Sneak up on it first.)
+- **Digestion**: feed it a Blighted Potato and a minute later it gives back a Toxic Sap, one meal at a time. This is the first renewable source of sap.
+- **Taming and breeding**: two Mighty Potatoes tame it (hold one and it is not scared: no need to sneak). Its owner right-clicks it empty-handed to make it follow or stay. Feed two tamed Germinators to get a baby.
+- It never attacks: hit it and it runs away. It drops potato peels, sometimes strong roots and a potato, its sprouts unless it was shorn, and the sap it was digesting.
+- Spawn egg in creative mode.
+
+## Patatastrophe (with Mobs Redo)
+
+A mutated, lumpy cave potato with six mismatched eyes, a cracked mouth, sprouts, a flower and a mushroom on its back, and pink roots. Absurd, unpredictable, slightly cursed, but cute and **harmless**. It haunts hamlet vegetable gardens, the fields of the caves and collapsed silos.
+
+- **Erratic**: it trots around, stops dead, turns around, hops. When a player comes near it jumps ("!") and stares with all its eyes.
+- **Confused**: when it bumps into a wall or gets hit ("?") it spins on the spot; once hit, it runs away zigzagging.
+- **Mutation lottery**: give it a potato. It charges up (purple sparks), then spits out a random potato product: usually something plain (peels, potato sticks), sometimes something good (fries, hash brown, glowing sprouts, baked potato) or bad (blighted potato), rarely the jackpot (Mighty Potato, block of potatoes). Now and then it gets confused and gives the potato back.
+- **Sprout burst**: every few minutes it charges up and bursts: Glowing Sprouts and Tuber Flowers pop up on the free soil around it, and nearby potato plants grow one stage. Nothing is placed in protected areas or on farmland, and nothing at all when `mobs_griefing` is off.
+- It never attacks. It drops potato peels, potatoes, sometimes a Glowing Sprout or a Tuber Flower.
+- Spawn egg in creative mode.
+
 ## Dependencies
 
-`default` and `farming` (made for [Farming Redo](https://codeberg.org/tenplus1/farming), which provides potatoes). Optional: `stairs`, `walls`, `doors`, `dye`, `vessels`, `bucket`, `moreblocks`, `mobs` ([Mobs Redo](https://codeberg.org/tenplus1/mobs_redo), for the Fun Fry), `friandises` (potato caves never overlap its candy cavities), and `caverealms` / `everness` (generated before the caves, so that their cave decorations never float inside them). Requires Luanti 5.8 or later; tested with Luanti 5.15.1 and 5.18.
+`default` and `farming` (made for [Farming Redo](https://codeberg.org/tenplus1/farming), which provides potatoes). Optional: `stairs`, `walls`, `doors`, `dye`, `vessels`, `bucket`, `moreblocks`, `mobs` ([Mobs Redo](https://codeberg.org/tenplus1/mobs_redo), for the Fun Fry, the Germinator and the Patatastrophe), `friandises` (potato caves never overlap its candy cavities), and `caverealms` / `everness` (generated before the caves, so that their cave decorations never float inside them). Requires Luanti 5.8 or later; tested with Luanti 5.15.1 and 5.18.

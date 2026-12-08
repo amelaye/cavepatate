@@ -291,12 +291,17 @@ mobs:register_mob(FRY, {
 	after_activate = function(self)
 		self.fry_gaze, self.fry_blink, self.fry_cross, self.fry_eye_t = nil, nil, nil, nil
 	end,
-	-- les surcharges du regard tombent : l'animation die ferme alors les yeux
+	-- les surcharges du regard tombent : l'animation die ferme alors les yeux. Avec on_die,
+	-- Mobs Redo retirerait aussitôt le corps : on joue nous-mêmes l'animation die (sans
+	-- death_anim, avant Mobs Redo 1.63, le corps est retiré comme avant).
 	on_die = function(self)
 		if self.object.set_bone_override then
 			for _, bone in ipairs({ "pupil_r", "pupil_l", "lids" }) do
 				self.object:set_bone_override(bone, nil)
 			end
+		end
+		if self.death_anim then              -- Mobs Redo 1.63 et plus
+			return self:death_anim()
 		end
 	end,
 })

@@ -37,6 +37,11 @@ You must be in game to use this command.=
 No potato cave found nearby.=
 Nearest potato cave: @1=
 
+### src/germinator.lua ###
+The Germinator stays here.=
+The Germinator follows you.=
+Germinator=
+
 ### src/items.lua ###
 Blighted Potato=
 Blighted Potato Slice=
@@ -95,6 +100,11 @@ Cave Light=
 Loot Marker=
 Field Light=
 Fun Fry Home=
+Germinator Den=
+Patatastrophe Haunt=
+
+### src/patatastrophe.lua ###
+Patatastrophe=
 
 ### src/shapes.lua ###
 Tuberstone Stair=

@@ -484,3 +484,37 @@ core.register_node(name("fun_fry_spawn"), {
 	on_blast = function() end,
 	groups = { not_in_creative_inventory = 1 },
 })
+
+-- Marqueur d'apparition des Germinators, au fond des terriers du Bosquet et dans les autels
+-- des germes : même principe (germinator.lua y fait apparaître les Germinators).
+core.register_node(name("germinator_spawn"), {
+	description = S("Germinator Den"),
+	drawtype = "airlike",
+	paramtype = "light",
+	sunlight_propagates = true,
+	walkable = false,
+	pointable = false,
+	diggable = false,
+	buildable_to = true,
+	is_ground_content = false,
+	drop = "",
+	on_blast = function() end,
+	groups = { not_in_creative_inventory = 1 },
+})
+
+-- Marqueur d'apparition des Patatastrophes, près des potagers des hameaux, dans les champs
+-- et les silos effondrés : même principe (patatastrophe.lua).
+core.register_node(name("patatastrophe_spawn"), {
+	description = S("Patatastrophe Haunt"),
+	drawtype = "airlike",
+	paramtype = "light",
+	sunlight_propagates = true,
+	walkable = false,
+	pointable = false,
+	diggable = false,
+	buildable_to = true,
+	is_ground_content = false,
+	drop = "",
+	on_blast = function() end,
+	groups = { not_in_creative_inventory = 1 },
+})

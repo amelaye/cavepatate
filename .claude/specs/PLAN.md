@@ -76,10 +76,13 @@ Fichiers : src/mobs.lua, .claude/models_src/gen_fun_fry.py, models/, textures/, 
 Fait : voir SPEC.md (v3). Lint 0, chargement OK en 5.18 et 5.15.1 avec et sans Farming Redo et Mobs Redo, sonde de génération OK.
 Reste : vérifier en jeu les animations et le regard (`/luanti-play --new --launch`).
 
-## T10 — Germinator (modèle, textures, mob, terriers, apparition)   [à faire]
-Fichiers : .claude/models_src/gen_germinator.py, .claude/models_src/preview.py, models/, textures/, .claude/textures_src/, src/mobs.lua, src/nodes.lua, src/structures.lua, src/mapgen.lua, locale/, README.md, .claude/CLAUDE.md
-Dépend de : T09
-- Modèle, textures superposées et icône d'œuf, aperçus vérifiés (face, profil, 3/4, dos, poses hide et die).
-- Mob : fait le mort, tonte, digestion, apprivoisement, reproduction, butin conditionnel ; correctif `on_die` de la Fun frite.
-- Marqueur `germinator_spawn`, terriers du Bosquet, marqueur dans les autels des germes.
-Fait quand : lint 0, chargement OK en 5.18 et 5.15.1 avec et sans Mobs Redo, sonde de génération : des terriers et des Germinators apparus dans une cave, aucune erreur.
+## T10 — Germinator (modèle, textures, mob, terriers, apparition)   [fait, sauf la visite en jeu]
+Fichiers : .claude/models_src/gen_germinator.py, .claude/models_src/preview.py, models/, textures/, .claude/textures_src/, src/germinator.lua, src/mobs.lua, src/nodes.lua, src/structures.lua, src/mapgen.lua, init.lua, locale/, README.md, .claude/CLAUDE.md
+Fait : voir SPEC.md (v4). Lint 0, chargement OK en 5.18 et 5.15.1 avec et sans Mobs Redo et Farming Redo, sonde de génération OK (terriers, apparition, interactions).
+Reste : vérifier en jeu l'allure, faire le mort, les animations (`/luanti-play --new --launch`).
+
+## T11 — Patatastrophe (modèle, textures, mob, repaires, apparition)   [fait, sauf la visite en jeu]
+Fichiers : .claude/models_src/gen_patatastrophe.py, models/, textures/, .claude/textures_src/, src/patatastrophe.lua, src/nodes.lua, src/structures.lua, src/hamlets.lua, src/mapgen.lua, init.lua, locale/, README.md, .claude/CLAUDE.md
+Dépend de : T10
+Fait : voir SPEC.md (v5). Mêmes vérifications que T10.
+Reste : vérifier en jeu l'alerte, la confusion, la loterie, l'explosion de germes.

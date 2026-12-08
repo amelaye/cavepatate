@@ -18,7 +18,8 @@ local function load(file)
 end
 
 -- Ordre : utilitaires -> objets -> blocs -> formes dérivées -> recettes -> placement
--- des caves -> structures -> hameaux -> générateur -> ambiance -> butin -> commandes.
+-- des caves -> structures -> hameaux -> générateur -> ambiance -> butin -> créatures ->
+-- commandes.
 load("util")
 load("items")
 load("nodes")
@@ -34,6 +35,8 @@ load("mapgen")
 load("ambience")
 load("loot")
 load("mobs")
+load("germinator")
+load("patatastrophe")
 load("commands")
 
 if not cavepatate.farming_redo then

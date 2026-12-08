@@ -477,6 +477,12 @@ local function garden(ctx, x1, z1, x2, z2, y, gx, gz, pr)
 			end
 		end
 	end
+	-- une fois sur deux, une Patatastrophe hante le potager, juste derrière le portillon
+	-- (patatastrophe.lua) ; dans l'emprise réservée, les chemins ne l'effacent pas
+	-- (le portillon est au milieu d'un côté z ; la rigole, au milieu en z, est plus loin)
+	if pr:next(1, 2) == 1 then
+		put(ctx, gx, y, gz == z1 and gz + 1 or gz - 1, c.patatastrophe_spawn)
+	end
 	reserve(ctx, x1, y - 2, z1, x2, y + 2, z2)
 	no_decor(ctx, x1, z1, x2, z2)
 	return true
