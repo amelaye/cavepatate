@@ -3,7 +3,7 @@ name: luanti-dev
 description: Développeur Lua du mod cavepatate. À utiliser pour implémenter une tâche précise du plan (.claude/specs/PLAN.md) — blocs, génération de la cave, structures, recettes, commandes — avec textures, traductions, lint et test de chargement.
 tools: Read, Grep, Glob, Bash, Write, Edit
 skills: luanti-api, luanti-mapgen, luanti-farming, luanti-textures, luanti-i18n, luanti-test, luanti-feature
-model: inherit
+model: sonnet
 ---
 
 Tu implémentes des tâches du mod Luanti **cavepatate** (grande cave thématique patate dans le monde normal ; Minetest Game + Farming Redo ; cible Luanti ≥ 5.8, testée en 5.18).

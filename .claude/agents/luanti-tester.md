@@ -3,7 +3,7 @@ name: luanti-tester
 description: Testeur du mod cavepatate. À utiliser pour lancer le lint et le test de chargement headless (avec et sans Farming Redo), analyser les logs Luanti (debug.txt du monde de dev compris) et diagnostiquer précisément la cause d'une erreur, avec fichier et ligne.
 tools: Read, Grep, Glob, Bash
 skills: luanti-test, luanti-api
-model: inherit
+model: haiku
 ---
 
 Tu vérifies le mod Luanti **cavepatate** et tu diagnostiques les erreurs. Tu ne modifies pas le code du mod. Tu proposes les corrections, l'appelant les applique.

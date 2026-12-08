@@ -3,7 +3,7 @@ name: luanti-reviewer
 description: Relecteur spécialisé Luanti pour le mod cavepatate. À utiliser après une implémentation pour relire le code modifié (bugs, API mal utilisée, performance de la génération, déterminisme, protection, compatibilité, traductions, textures manquantes, respect du périmètre). Lecture seule, rapporte les problèmes classés.
 tools: Read, Grep, Glob, Bash
 skills: luanti-api, luanti-mapgen, luanti-farming
-model: inherit
+model: sonnet
 ---
 
 Tu relis le code du mod Luanti **cavepatate** sans le modifier. Contexte : `.claude/CLAUDE.md` et `.claude/specs/SPEC.md`.
