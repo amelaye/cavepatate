@@ -144,6 +144,9 @@ Baked Potato Brick Wall=Muret en briques de patate cuite
 Charred Potato Brick Wall=Muret en briques de patate calcinée
 Stale Potato Brick Wall=Muret en briques de patate rassie
 
+### src/tuberculon.lua ###
+Tuberculon=Tuberculon
+
 ### src/wood.lua ###
 Tuber Stem=Tige de tubercule
 Tuber Leaves=Feuillage de tubercule

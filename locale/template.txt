@@ -144,6 +144,9 @@ Baked Potato Brick Wall=
 Charred Potato Brick Wall=
 Stale Potato Brick Wall=
 
+### src/tuberculon.lua ###
+Tuberculon=
+
 ### src/wood.lua ###
 Tuber Stem=
 Tuber Leaves=

@@ -3,7 +3,7 @@
 ## Vision
 
 De rares et **immenses caves** souterraines envahies par la pomme de terre, générées dans le monde normal entre **Y −5000 et −3000**. On y trouve de la roche-tubercule, des collines de chair de patate, des patates géantes, des arbres-tubercules, une flétrissure verdâtre et des ruines. L'esprit s'inspire de la *Poisonous Potato Update* de Minecraft, mais tout le contenu est original.
-**Hors périmètre** : dimension, portail, créatures hostiles, contenu non-patate. Créatures, toutes inoffensives et voulues par l'utilisatrice : la Fun frite (v3), le Germinator (v4) et la Patatastrophe (v5).
+**Hors périmètre** : dimension, portail, créatures hostiles, contenu non-patate. Créatures voulues par l'utilisatrice, toutes avec Mobs Redo : la Fun frite (v3), le Germinator (v4) et la Patatastrophe (v5), inoffensives, et le Tuberculon (v6), pacifique, qui ne riposte que si on l'attaque.
 L'architecture de génération est calquée sur celle du mod Friandises du même auteur (`~/Documents/Friandises`).
 
 ## Génération (src/cave.lua, src/mapgen.lua)
@@ -263,6 +263,25 @@ D'après sa planche « La Patatastrophe, Mutated Cave Potato Monster » : une pa
 - **Apparition** : marqueur `cavepatate:patatastrophe_spawn` (toujours enregistré), même mécanisme ; une Patatastrophe s'il n'y en a aucune à 16 nœuds. Marqueurs : dans chaque silo effondré (« réserve oubliée »), sur un coin de champ cultivé (une fois sur deux), dans un potager de hameau derrière le portillon (une fois sur deux ; devant le portillon, les chemins tracés ensuite l'effaçaient).
 - Particules : `cavepatate_patatastrophe_alert.png` (« ! »), `_confused.png` (« ? »), `_spark.png` (teintée en jeu), icône d'œuf `_item.png`.
 - **Mesures** (même graine et cave, en 5.18 et 5.15.1) : 3 repaires (2 potagers, 1 plancher) ; apparition, loterie, confusion, fuite en zigzag et explosion de germes vérifiées par la sonde.
+
+## v6 : le Tuberculon (demande de l'utilisatrice, 2026-12-08)
+
+D'après sa planche « Le Tuberculon, Giant Subterranean Tuber Beast », inspirée du ver des caves en bonbon d'Alex's Caves (idée seulement : nom, modèle et comportement originaux). Demandes : il traverse les blocs comme le ver de *Dune*, il est pacifique si on ne l'attaque pas, la cave tremble quand il passe près.
+
+- **Nom** : Tuberculon, `cavepatate:tuberculon` (tête, mob Mobs Redo) et `cavepatate:tuberculon_ring` (anneaux, entités simples), dans src/tuberculon.lua, seulement avec Mobs Redo, comme les autres créatures.
+- **Modèles** `models/cavepatate_tuberculon_head.b3d`, `_ring.b3d` et leurs textures, générés par `.claude/models_src/gen_tuberculon.py` (`--preview` rend le ver assemblé). Revus avec l'utilisatrice : version fidèle (crocs, palpes) « trop peur », version peluche « trop enfantine », « moins texturé, jaune et verdâtre », tête « trop ovale », boules à pattes « plus chenille que ver ». Retenu :
+  - tête en bloc aux arêtes arrondies, devant plat ; yeux ambrés enfoncés dans leurs orbites, qui clignent ; gueule large aux dents émoussées ; trois racines du crâne vers l'arrière, deux courtes racines aux joues ;
+  - corps : tronçons de tube de 4 nœuds de diamètre bout à bout, fin sillon vert entre deux, une racine enroulée en biais sur chacun, sans pattes ; un cœur de terre olive comble le coin qui s'ouvre dans les courbes ; les quatre derniers tronçons s'affinent (0,88 à 0,45) ;
+  - jaune et jaune-vert en grandes plaques douces ; 7 à 10 anneaux, 20 à 30 nœuds de long ;
+  - animations : tête `stand` (clignement), `walk`, `bite`, `angry` (se cabre), `die` ; anneau `stand`, `walk0` à `walk3` (même ondulation décalée d'un quart : une onde court le long du corps), `die`.
+- **Corps** : la tête mène ; chaque anneau suit sa trace (points tous les 0,5 nœud) à sa distance, tourné selon la trace (`move_to` continu, `dir_to_rotation`). Les anneaux renvoient les coups à la tête et disparaissent sans elle. Rien n'est sauvegardé (`static_save = false`).
+- **Déplacement** : il traverse les blocs sans rien casser (`physical = false`, ni gravité, ni étouffement, ni recul, ni dégâts du milieu ; durée de vie de Mobs Redo neutralisée). Cycle : il rôde à 7 nœuds sous le sol, près du joueur le plus proche (48 nœuds) ; après 4 à 25 s il remonte vers un point du sol à 10 à 22 nœuds du joueur, rampe 18 à 32 nœuds sur un trajet qui passe **à côté** du joueur (dévié de 25 à 40°), en épousant le sol et en ondulant, puis replonge. Virage limité (1,6 rad/s), 3 à 3,5 nœuds/s.
+- **Effets** : débris du bloc percé (particules du nœud) quand la tête sort ou replonge, et tant que le corps passe par le trou ; le sol frémit quand il passe juste dessous ; grondement (`default_gravel_dug` grave) ; morsure `default_dig_choppy` grave.
+- **Secousses** (réglage `cavepatate_tuberculon_shake`) : à moins de 24 nœuds de la tête ou d'un anneau, décalage aléatoire de la caméra (`set_eye_offset`) jusqu'à 0,16 nœud tout près, poussière qui tombe autour du joueur au-delà de la moitié ; décalage d'origine rendu ensuite ; rien pour un joueur attaché (lit…).
+- **Riposte** : frappé par un joueur (tête ou anneau), il se cabre et le poursuit 20 s (relancées à chaque coup) à travers la roche à 5 nœuds/s ; morsure de 4 PV au plus toutes les 2,5 s, puis il recule 1,5 s. Il lâche si le joueur meurt ou s'éloigne à plus de 32 nœuds. Il n'attaque jamais en premier.
+- **Vie et butin** : 120 à 150 PV. 2 à 5 Pelures, 1 à 3 Racines robustes, 1 à 3 Germes luisants, 2 à 4 patates (Farming Redo), une Patate vigoureuse une fois sur 3, lâchés **à l'air libre** au-dessus de la tête (Mobs Redo les lâcherait dans la roche).
+- **Apparition** (réglage `cavepatate_tuberculon_interval`, 300 s en moyenne, 0 : jamais) : toutes les 20 s, pour chaque joueur dans une cave sans Tuberculon à 160 nœuds, il en vient un dans la roche à 25 à 40 nœuds. Il s'en va après 30 s sans joueur à 96 nœuds. Œuf en créatif (`cavepatate_tuberculon_item.png`).
+- **Mesures** (sonde jetable, faux joueur dans une vraie cave, 5.18 et 5.15.1) : sortie à 18 nœuds, reptation à 12-13 nœuds du joueur à environ 2 nœuds du sol, secousses de 0 à 1,8, colère : 5 morsures en 16 s ; mort : anneaux retirés, 4 ou 5 tas de butin, aucun dans la roche. Chargement OK avec et sans Mobs Redo, avec et sans Farming Redo.
 
 ## Mesures (Luanti 5.18, mapgen v7, graine de test)
 

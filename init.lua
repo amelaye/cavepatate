@@ -37,6 +37,7 @@ load("loot")
 load("mobs")
 load("germinator")
 load("patatastrophe")
+load("tuberculon")
 load("commands")
 
 if not cavepatate.farming_redo then

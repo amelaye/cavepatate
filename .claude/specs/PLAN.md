@@ -86,3 +86,8 @@ Fichiers : .claude/models_src/gen_patatastrophe.py, models/, textures/, .claude/
 Dépend de : T10
 Fait : voir SPEC.md (v5). Mêmes vérifications que T10.
 Reste : vérifier en jeu l'alerte, la confusion, la loterie, l'explosion de germes.
+
+## T12 — Tuberculon (modèle, textures, mob, secousses, apparition)   [fait, sauf la visite en jeu]
+Fichiers : .claude/models_src/gen_tuberculon.py, models/, textures/, .claude/textures_src/cavepatate_tuberculon_item.px, src/tuberculon.lua, init.lua, settingtypes.txt, locale/, README.md, .claude/CLAUDE.md
+Fait : voir SPEC.md (v6). Lint 0, chargement OK en 5.18 et 5.15.1 avec et sans Mobs Redo et Farming Redo, sonde de comportement OK.
+Reste : vérifier en jeu l'allure en mouvement, la force des secousses et la fréquence d'apparition (`/luanti-play --new --launch`, ou l'œuf en créatif).

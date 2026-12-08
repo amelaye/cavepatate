@@ -1,6 +1,6 @@
 # Cavepatate: potato caves for Luanti
 
-Mod for [Luanti](https://www.luanti.org) / Minetest Game that generates huge underground **potato caves**, in the spirit of Minecraft's *Poisonous Potato Update*. Everything is original: no dimension, no portal, no hostile mobs (its three creatures are harmless), and none of that game's names, textures or structure layouts.
+Mod for [Luanti](https://www.luanti.org) / Minetest Game that generates huge underground **potato caves**, in the spirit of Minecraft's *Poisonous Potato Update*. Everything is original: no dimension, no portal, no hostile mobs (three of its creatures are harmless, the fourth only fights back when attacked), and none of that game's names, textures or structure layouts.
 
 ## What it generates
 
@@ -90,6 +90,16 @@ A mutated, lumpy cave potato with six mismatched eyes, a cracked mouth, sprouts,
 - It never attacks. It drops potato peels, potatoes, sometimes a Glowing Sprout or a Tuber Flower.
 - Spawn egg in creative mode.
 
+## Tuberculon (with Mobs Redo)
+
+A giant worm made of potato and roots: a blocky head with amber eyes set deep in their sockets and a wide mouth with blunt teeth, then a long yellow-green body of ringed segments wrapped in roots, about 4 blocks thick and 20 to 30 blocks long.
+
+- **Burrower**: it swims through rock without breaking anything. It lurks under the cave floor, comes up near players, crawls across the cave (passing beside them, never through them) and dives back in. Debris flies where it breaks through, and the ground ripples when it passes just below.
+- **Shaking cave**: when it moves within about 24 blocks, the view of nearby players jolts and dust falls around them, stronger as it gets closer. Can be turned off (`cavepatate_tuberculon_shake`).
+- **Peaceful unless attacked**: hit it (head or any segment) and it gets angry for 20 seconds. It chases you through the rock and bites (2 hearts), backing off after each bite. It gives up if you run more than 32 blocks away.
+- It shows up now and then near players who stay in a potato cave (at most one per cave; `cavepatate_tuberculon_interval`, 300 seconds on average) and leaves when nobody is around. It drops peels, strong roots, Glowing Sprouts, potatoes, sometimes a Mighty Potato.
+- Spawn egg in creative mode.
+
 ## Dependencies
 
-`default` and `farming` (made for [Farming Redo](https://codeberg.org/tenplus1/farming), which provides potatoes). Optional: `stairs`, `walls`, `doors`, `dye`, `vessels`, `bucket`, `moreblocks`, `mobs` ([Mobs Redo](https://codeberg.org/tenplus1/mobs_redo), for the Fun Fry, the Germinator and the Patatastrophe), `friandises` (potato caves never overlap its candy cavities), and `caverealms` / `everness` (generated before the caves, so that their cave decorations never float inside them). Requires Luanti 5.8 or later; tested with Luanti 5.15.1 and 5.18.
+`default` and `farming` (made for [Farming Redo](https://codeberg.org/tenplus1/farming), which provides potatoes). Optional: `stairs`, `walls`, `doors`, `dye`, `vessels`, `bucket`, `moreblocks`, `mobs` ([Mobs Redo](https://codeberg.org/tenplus1/mobs_redo), for the Fun Fry, the Germinator, the Patatastrophe and the Tuberculon), `friandises` (potato caves never overlap its candy cavities), and `caverealms` / `everness` (generated before the caves, so that their cave decorations never float inside them). Requires Luanti 5.8 or later; tested with Luanti 5.15.1 and 5.18.

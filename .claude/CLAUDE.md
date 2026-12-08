@@ -2,8 +2,8 @@
 
 Mod **`cavepatate`** pour **Luanti** (ex-Minetest), jeu **Minetest Game** + **Farming Redo**.
 
-**Vision** : une **grande cave thématique « pomme de terre »**, générée sous terre dans le **monde normal**, inspirée de l'esprit de la *Poisonous Potato Update* de Minecraft. Le mod comprend la génération de la cave, ses **blocs**, ses **structures** (dont les hameaux) et trois créatures inoffensives voulues par l'utilisatrice : la **Fun frite**, le **Germinator** et la **Patatastrophe** (Mobs Redo, facultatif).
-**Hors périmètre** : dimension, portail, créature hostile (seules créatures : la Fun frite, le Germinator et la Patatastrophe, inoffensives, voulues par l'utilisatrice ; aucune autre sans sa demande), ambre (sous toutes ses formes), nuages, piliers naturels, tout ce qui n'est pas la patate ou ses dérivés.
+**Vision** : une **grande cave thématique « pomme de terre »**, générée sous terre dans le **monde normal**, inspirée de l'esprit de la *Poisonous Potato Update* de Minecraft. Le mod comprend la génération de la cave, ses **blocs**, ses **structures** (dont les hameaux) et ses créatures voulues par l'utilisatrice (Mobs Redo, facultatif) : trois inoffensives, la **Fun frite**, le **Germinator** et la **Patatastrophe**, et le **Tuberculon**, ver géant pacifique qui ne riposte que si on l'attaque.
+**Hors périmètre** : dimension, portail, créature hostile (seules créatures : la Fun frite, le Germinator, la Patatastrophe et le Tuberculon, voulues par l'utilisatrice ; aucune n'attaque la première ; aucune autre sans sa demande), ambre (sous toutes ses formes), nuages, piliers naturels, tout ce qui n'est pas la patate ou ses dérivés.
 **Originalité** : on reprend des *types* de blocs et une ambiance (roche-patate, blocs de patate, patate empoisonnée, racines, arbres-patates, ruines), **jamais** les noms, textures ou plans de structures de Minecraft.
 
 Spécifications : `.claude/specs/SPEC.md` (validée par l'utilisateur) et plan `.claude/specs/PLAN.md`.
@@ -18,9 +18,10 @@ Le dossier racine est le mod lui-même, tel qu'il sera installé dans `mods/cave
 ## Arborescence du mod
 
 ```
-mod.conf                  depends = default, farming · optional_depends = stairs, walls, doors, dye, vessels, bucket, moreblocks, friandises, caverealms, everness
+mod.conf                  depends = default, farming · optional_depends = stairs, walls, doors, dye, vessels, bucket, moreblocks, friandises, caverealms, everness, mobs
 init.lua                  namespace global `cavepatate` + chargement ordonné de src/*.lua (rien d'autre)
-settingtypes.txt          réglages serveur (cellule, chance, profondeur, alignement, structures, lumière, ambiance, hameaux)
+settingtypes.txt          réglages serveur (cellule, chance, profondeur, alignement, structures, lumière, ambiance, hameaux,
+                          Tuberculon : fréquence, secousses)
 README.md                 présentation du mod (anglais)
 src/util.lua              util.name("x") -> "cavepatate:x", util.tex("x") -> "cavepatate_x.png", util.item_exists
 src/items.lua             objets (patate vénéneuse, pelures, frites, huiles, sève…) + cavepatate.eat_risky
@@ -39,9 +40,11 @@ src/loot.lua              marqueurs -> coffres garnis (cavepatate.fill_loot, app
 src/mobs.lua              Fun frite (Mobs Redo, sinon rien) : regard animé, apparition dans les chaumières
 src/germinator.lua        Germinator (Mobs Redo) : fait le mort, tonte, digestion (sève), apprivoisement ; terriers
 src/patatastrophe.lua     Patatastrophe (Mobs Redo) : erratique, loterie de mutation, explosion de germes ; repaires
+src/tuberculon.lua        Tuberculon (Mobs Redo) : tête + anneaux qui suivent sa trace, traverse la roche, secousses, riposte
 src/commands.lua          /cavepatate : coordonnées du centre de la cave la plus proche (privilège teleport, comme /candycave)
 textures/                 cavepatate_<objet>[_<face>].png (16×16, originales ; sources dans .claude/textures_src/)
-models/                   cavepatate_fun_fry.b3d, cavepatate_germinator.b3d, cavepatate_patatastrophe.b3d
+models/                   cavepatate_fun_fry.b3d, cavepatate_germinator.b3d, cavepatate_patatastrophe.b3d,
+                          cavepatate_tuberculon_head.b3d, cavepatate_tuberculon_ring.b3d
                           (générés par .claude/models_src/gen_*.py avec leurs textures ; aperçus : preview.py)
 locale/                   template.txt + cavepatate.fr.tr
 ```
@@ -80,7 +83,7 @@ locale/                   template.txt + cavepatate.fr.tr
 | Test de chargement headless (monde temporaire hors projet) | `.claude/skills/luanti-test/scripts/load_test.sh [secondes]` |
 | Traductions | `python3 .claude/skills/luanti-i18n/scripts/update_translations.py [--check]` |
 | Textures `.claude/textures_src/*.px` → `textures/` | `python3 .claude/skills/luanti-textures/scripts/pixelart.py build .claude/textures_src` |
-| Modèles et textures des créatures → `models/`, `textures/` | `python3 .claude/models_src/gen_fun_fry.py` (idem `gen_germinator.py`, `gen_patatastrophe.py`) |
+| Modèles et textures des créatures → `models/`, `textures/` | `python3 .claude/models_src/gen_fun_fry.py` (idem `gen_germinator.py`, `gen_patatastrophe.py`, `gen_tuberculon.py [--preview planche.png]`) |
 | Aperçu d'un modèle (rendu logiciel, planche PNG) | `python3 .claude/models_src/preview.py models/X.b3d "tex.png[^calque.png]" --frames 0 --views front,side,34,back --out planche.png` |
 | Monde de dev (lien du mod, `--new` recrée, `--launch` lance) | `.claude/skills/luanti-play/scripts/dev_world.sh [--new] [--launch]` |
 

@@ -34,3 +34,10 @@ cavepatate_cavity_ambience (Golden ambience in potato caves) bool true
 # in each potato cave. Every cave gets two or three of them (at least one), on its flattest,
 # driest ground.
 cavepatate_cavity_hamlets (Hamlets per potato cave) int 3 1 3
+
+# With Mobs Redo, a giant potato worm, the Tuberculon, sometimes comes to players who stay in a potato cave.
+# Average waiting time in seconds before one shows up near such a player (at most one per cave). 0: never.
+cavepatate_tuberculon_interval (Tuberculon: average time before it shows up) int 300 0 86400
+
+# The cave shakes when the Tuberculon passes near a player: small camera jolts and falling dust.
+cavepatate_tuberculon_shake (Tuberculon: shaking cave) bool true
