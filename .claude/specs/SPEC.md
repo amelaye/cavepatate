@@ -3,7 +3,7 @@
 ## Vision
 
 De rares et **immenses caves** souterraines envahies par la pomme de terre, générées dans le monde normal entre **Y −5000 et −3000**. On y trouve de la roche-tubercule, des collines de chair de patate, des patates géantes, des arbres-tubercules, une flétrissure verdâtre et des ruines. L'esprit s'inspire de la *Poisonous Potato Update* de Minecraft, mais tout le contenu est original.
-**Hors périmètre** : dimension, portail, créatures hostiles, contenu non-patate. Seule créature : la Fun frite, inoffensive (v3).
+**Hors périmètre** : dimension, portail, créatures hostiles, contenu non-patate. Créatures, toutes inoffensives et voulues par l'utilisatrice : la Fun frite (v3) et le Germinator (v4).
 L'architecture de génération est calquée sur celle du mod Friandises du même auteur (`~/Documents/Friandises`).
 
 ## Génération (src/cave.lua, src/mapgen.lua)
@@ -215,6 +215,31 @@ D'après sa fiche « La Frite sauvage » : une petite frite vivante, joyeuse, un
   - 12 jeunes plants sur 12 avec leur minuteur, et 40 cases de terre humide sur 40 éclairées à 12 ou plus ;
   - 25 à 29 frites apparues après chargement des foyers ;
   - aucune erreur.
+
+## v4 : le Germinator (demande de l'utilisatrice, 2026-12-08)
+
+D'après sa planche « Le Germinator, Cave Mob Concept » : une créature-patate de cave, **inoffensive**, qui a l'air inquiétante mais est trouillarde. Elle donne la première source **renouvelable** de sève toxique et de germes luisants.
+
+- **Nom** : Germinator (en : « Germinator »), `cavepatate:germinator`, dans src/mobs.lua, seulement avec Mobs Redo.
+- **Modèle** `models/cavepatate_germinator.b3d`, animé, généré par `.claude/models_src/gen_germinator.py` avec ses textures et l'icône d'œuf. Aperçus rendus par `.claude/models_src/preview.py` (rendu logiciel du B3D, sans PIL).
+  - Corps cubique de patate brune tachetée, un peu plus long que large ; arcade au-dessus des yeux, museau avec une bouche sombre à dents carrées.
+  - Yeux vert fluo dans un bandeau sombre. Ils « s'éteignent » (vert très sombre) quand il fait le mort.
+  - 4 pattes-racines articulées (hanche, cuisse levée vers l'extérieur, genou, tibia), beige clair, bout brun ; pattes avant écartées vers l'avant, arrière vers l'arrière.
+  - 5 germes pâles à feuilles vert-jaune sur la tête et le dos, le plus haut au milieu.
+  - Hauteur environ 1,3 nœud avec les germes, envergure des pattes environ 1,8 nœud. Boîte de collision 0,9 × 0,9 (les pattes la débordent, comme les araignées).
+  - Animations : `stand` (respire, germes qui ondulent), `walk` et `run` (pattes en diagonale), `hide` (replie les pattes sous lui et se pose au sol, germes affaissés ; sans boucle), `rise` (l'inverse ; sans boucle), `die` (bascule sur le dos, pattes recroquevillées).
+  - Textures superposées : corps (`cavepatate_germinator.png`), germes (`_sprouts.png`, retirée quand il est tondu), yeux éteints (`_eyes_off.png`, ajoutée quand il fait le mort).
+- **Fait le mort** : un joueur à 5 nœuds ou moins, debout (pas accroupi) et qui bouge (vitesse horizontale > 1,5 nœud/s) le fait se figer : animation `hide`, yeux éteints, plus aucun mouvement. Il se relève (`rise`) 2 à 4 s après qu'aucun joueur debout n'est plus à 7 nœuds ou moins. Ne l'effraient pas : un joueur accroupi, un joueur qui tient une Patate vigoureuse ou une Patate vénéneuse, son propriétaire s'il est apprivoisé.
+- **Comportement** : `passive`, `runaway`, aucun dégât, 12 à 16 PV. Frappé, il se relève aussitôt s'il faisait le mort et s'enfuit. Il suit qui tient une Patate vigoureuse ou une Patate vénéneuse (`view_range` 8).
+- **Tonte** (sauvage ou apprivoisé, adulte) : clic droit avec les cisailles de Mobs Redo (`mobs:shears`, usure comme pour un mouton) → 1 à 3 **Germes luisants**. Les germes repoussent en 5 minutes.
+- **Digestion** (sauvage ou apprivoisé, adulte) : clic droit avec une **Patate vénéneuse** → il la mange (petit bruit), digère 60 s, puis rend 1 **Sève toxique** (objet posé à ses pieds, petites particules vertes). Un seul repas à la fois : pendant la digestion, il refuse.
+- **Apprivoisement et reproduction** (`mobs:feed_tame`, 2 Patates vigoureuses) : apprivoisé, il ne disparaît plus, suit ou reste sur ordre (comportement standard de Mobs Redo). Deux Germinators nourris se reproduisent ; le petit (demi-taille) grandit en 20 minutes, sans tonte ni digestion avant.
+- **Butin** (fonction `drops`) : 1 à 3 Pelures de patate ; 0 à 2 Racines robustes ; 1 à 2 Germes luisants s'il n'est pas tondu ; 1 Sève toxique s'il digérait ; 1 `farming:potato` une fois sur deux si l'objet existe. Un petit ne lâche que des pelures.
+- **Apparition** : marqueur invisible `cavepatate:germinator_spawn` (toujours enregistré), même mécanisme que les Fun frites (LBM `run_at_every_load = true`, ou le générateur si le bloc est déjà actif). S'il y a moins d'un Germinator à 12 nœuds, il en fait apparaître 1 (2 une fois sur trois). Marqueurs posés :
+  - devant le piédestal de chaque **autel des germes** (Champs et Bosquet) ;
+  - au centre d'un **terrier** de Germinator, nouvelle petite structure du **Bosquet** (cuvette d'un nœud dans la terre de tubercule, tapissée de pelures, bordée de quelques germes luisants et pousses de tubercule ; environ 5 × 5).
+  Jamais dans les hameaux.
+- **Correctif Fun frite** : avec un `on_die` défini, Mobs Redo retire la créature sans jouer l'animation `die`. Le `on_die` des deux créatures lance désormais lui-même l'animation (`death_anim`).
 
 ## Mesures (Luanti 5.18, mapgen v7, graine de test)
 

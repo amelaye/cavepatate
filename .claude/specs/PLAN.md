@@ -75,3 +75,11 @@ Fait quand : la génération headless ne montre plus d'eau dans la cave, et l'hu
 Fichiers : src/mobs.lua, .claude/models_src/gen_fun_fry.py, models/, textures/, src/nodes.lua, src/hamlets.lua, src/structures.lua, src/mapgen.lua, src/loot.lua, mod.conf, init.lua, locale/
 Fait : voir SPEC.md (v3). Lint 0, chargement OK en 5.18 et 5.15.1 avec et sans Farming Redo et Mobs Redo, sonde de génération OK.
 Reste : vérifier en jeu les animations et le regard (`/luanti-play --new --launch`).
+
+## T10 — Germinator (modèle, textures, mob, terriers, apparition)   [à faire]
+Fichiers : .claude/models_src/gen_germinator.py, .claude/models_src/preview.py, models/, textures/, .claude/textures_src/, src/mobs.lua, src/nodes.lua, src/structures.lua, src/mapgen.lua, locale/, README.md, .claude/CLAUDE.md
+Dépend de : T09
+- Modèle, textures superposées et icône d'œuf, aperçus vérifiés (face, profil, 3/4, dos, poses hide et die).
+- Mob : fait le mort, tonte, digestion, apprivoisement, reproduction, butin conditionnel ; correctif `on_die` de la Fun frite.
+- Marqueur `germinator_spawn`, terriers du Bosquet, marqueur dans les autels des germes.
+Fait quand : lint 0, chargement OK en 5.18 et 5.15.1 avec et sans Mobs Redo, sonde de génération : des terriers et des Germinators apparus dans une cave, aucune erreur.
